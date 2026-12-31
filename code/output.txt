@@ -1,0 +1,6 @@
+admissible periods [1, 3, 4, 7, 11, 18, 29, 47]
+total 120 nonuniform 112
+period three (0, 32, 24)
+period four (0, 64, 64)
+zero damping control (0, 32, 0)
+all exact harmonic dispersion checks passed

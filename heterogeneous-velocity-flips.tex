@@ -1,0 +1,1424 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs,graphicx}
+\usepackage{array}
+\usepackage[hidelinks,pdflinkmargin=0pt]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[Stretch and heterogeneous flip rates]{Equilibrium stretch fluctuations in anharmonic chains with heterogeneous velocity flips}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We consider a periodic chain of anharmonic oscillators in product
+equilibrium. The velocity at site \(i\) changes sign at rate
+\(\epsilon_n r_i/2\), where \(0<\epsilon_n\leq 1\),
+\(n\epsilon_n\to\infty\), the \(r_i\) are bounded and nonnegative,
+and \(r_i+r_{i-1}\) is bounded away from zero.
+Suppose that the empirical rate measures converge weakly to
+\(\bar r\,ds\) on the unit circle. On the time scale
+\(n^2\epsilon_n\) we prove tightness of the stretch and energy
+fluctuation fields and identify the stretch equation in every
+joint limit. If the equilibrium covariance of stretch and potential
+energy vanishes, the stretch field converges to a stationary
+generalized Ornstein--Uhlenbeck process with diffusivity
+\(1/(\bar r\operatorname{Var}x)\) in temperature-scaled coordinates.
+This includes the even quartic spring with a positive quadratic
+term. The proof uses a periodic correction of the stretch weights
+and a time-integrated Boltzmann--Gibbs principle. An alternating
+pattern of omitted flips can leave an additional harmonic
+oscillator on a finite path. We retain its two coordinates in the
+conditional expectation used in the proof.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+A chain of oscillators with independent velocity flips conserves
+stretch and energy. Its momentum is not conserved. For a constant
+flip intensity \(\gamma\), the stretch current has an explicit
+fluctuation--dissipation decomposition and the corresponding
+macroscopic stretch equation involves the thermodynamic tension
+with coefficient \(1/(2\gamma)\) \cite[eqs.~(23)--(24)]{Olla}.
+
+Bernardin and Olla \cite{BO} studied stationary transport in
+anharmonic chains with velocity flips. For harmonic systems,
+Bernardin, Kannan, Lebowitz and Lukkarinen
+\cite[Section~4.1.1]{BKKL} gave the deformation fluctuation
+equation and its conservative noise, using local thermal
+equilibrium in their derivation. Simon \cite{Simon} derived the proposed hydrodynamic equations
+for the homogeneous harmonic velocity-flip model using a
+relative entropy argument. As Simon subsequently noted, the
+energy-moment estimates in that argument remained incomplete.
+Komorowski, Olla and Simon \cite{KOS} subsequently established
+diffusive evolution of the mean elongation and energy profiles
+for the periodic unpinned harmonic chain using Wigner
+distributions.
+
+Site-dependent flip rates also occur in the linear
+energy-conserving dynamics studied by Bernardin
+\cite{Bernardin}. There the homogenized coefficient depends on
+the arithmetic mean of the rates. Erignoux and Simon
+\cite{ES} proved equilibrium energy fluctuations for a disordered
+harmonic system with an additional exchange noise.
+Olla and Xu \cite[Section~5]{OX} proved a Boltzmann--Gibbs
+principle for an anharmonic chain in the Euler scaling with a
+different conservative perturbation.
+
+Here the springs may be anharmonic, the rates may vanish at
+isolated sites, and the overall intensity may tend to zero.
+The limit of the stretch equation can still be identified without
+an a priori relaxation-time estimate for finite blocks.
+
+The main difficulty is local centering. Even in the harmonic
+case, an alternating pattern of active and inactive velocities
+can preserve an oscillator in addition to the ordinary conserved
+quantities. We describe a sufficient set of conditioning
+statistics for all the permitted patterns. Their exceptional
+coefficients have period four. Grouping consecutive sites in
+multiples of four reduces the centering problem to a statement
+about independent random vectors.
+
+\section{Model and results}\label{sec:model}
+
+\phantomsection\label{def:circle}Write \(\mathbb T=\mathbb R/\mathbb Z\) and use cyclic indices
+\(1,\ldots,n\). All coordinates are temperature-scaled. \phantomsection\label{def:scaled}For a
+physical spring \(V_{\rm phys}\) at temperature \(T>0\), the
+scaled spring is
+\[
+ V(x)=T^{-1}V_{\rm phys}(\sqrt T\,x).
+\]
+
+\begin{definition}\label{def:model}
+\phantomsection\label{def:potentials}Let \(V_n\) be smooth real potentials converging locally in
+\(C^2\) to a smooth potential \(V\). Assume that
+\(V_n''\geq m_0>0\), that \(V_n(0)\) and \(V_n'(0)\) are
+uniformly bounded, and that each derivative order, including
+order zero, admits a common polynomial bound.
+\phantomsection\label{def:force}Put \(F_n=V_n'\).
+
+\phantomsection\label{def:rates}Let the deterministic rates satisfy
+\begin{equation}\label{eq:rates}
+ \begin{gathered}
+ 0<\epsilon_n\leq1,\qquad n\epsilon_n\longrightarrow\infty,\\
+ 0\leq r_i\leq C,\qquad r_i+r_{i-1}\geq c>0,\\
+ \frac1n\sum_{i=1}^n r_i\delta_{i/n}
+       \Rightarrow\bar r\,ds
+ \end{gathered}
+\end{equation}
+for constants \(c,C\) independent of \(n\) and a constant
+limiting density \(\bar r\).
+
+\phantomsection\label{def:coordinates}For stretch coordinates \(x_i\) and velocities \(y_i\), let
+\(\sigma_i\) reverse \(y_i\). \phantomsection\label{def:generator}The generator is
+\[
+ L_n=A_n-D_n,
+ \qquad
+ D_n=\frac{\epsilon_n}{2}\sum_i r_i(I-\sigma_i),
+\]
+where
+\[
+ A_n=\sum_i\left[
+ (y_i-y_{i-1})\partial_{x_i}
+ +(F_n(x_{i+1})-F_n(x_i))\partial_{y_i}
+ \right].
+\]
+\phantomsection\label{def:law}The initial law is the zero-tension product law
+\[
+ \mu_n=\bigotimes_{i=1}^n
+ Z_n^{-1}\exp\{-V_n(x_i)-y_i^2/2\}\,dx_i\,dy_i,
+\]
+with \(Z_n\) the one-site normalizing constant.
+\phantomsection\label{def:process}Write \(\xi_t\) for the resulting process.
+\end{definition}
+
+The total stretch is random under this law. The stretch
+coordinates are not conditioned to sum to a prescribed value.
+
+Uniform convexity gives
+\begin{equation}\label{eq:coercivity}
+ V_n(x)\geq m_0x^2/4-K
+\end{equation}
+with a constant \(K\) independent of \(n\). Local convergence
+bounds the normalizing constants away from zero. Hence all
+polynomial moments needed below are uniformly bounded. The
+Hamiltonian flow is complete by conservation of total energy
+and \eqref{eq:coercivity}. Its divergence vanishes and it
+preserves the equilibrium density. Each flip also preserves the
+density, so \(\mu_n\) is stationary.
+
+\begin{definition}\label{def:fields}
+\phantomsection\label{def:local}With expectation \(\mathbb E_n\) under the stationary law, put
+\[
+ E_i=V_n(x_i)+y_i^2/2,\qquad
+ u_i=\begin{pmatrix}
+ x_i-\mathbb E_nx_i\\ E_i-\mathbb E_nE_i
+ \end{pmatrix},
+ \qquad
+ \Sigma_n=\mathbb E_n[u_iu_i^t].
+\]
+\phantomsection\label{def:covariance}Write \(\Sigma=\lim_n\Sigma_n\) and \(e_x=(1,0)^t\).
+\phantomsection\label{def:observations}For a real smooth periodic test \(\phi\), put
+\[
+ t_n=n^2\epsilon_n,\qquad
+ Y_n(\phi,s)=\frac1{\sqrt n}\sum_i
+ \phi(i/n)u_i(\xi_{t_ns})
+ =\begin{pmatrix}X_n(\phi,s)\\\mathcal E_n(\phi,s)\end{pmatrix}.
+\]
+Unsubscripted one-site equilibrium expectations refer to the
+potential \(V\).
+\end{definition}
+
+Dominated convergence and the independent kinetic contribution
+give
+\begin{equation}\label{eq:sigma}
+ \Sigma=
+ \begin{pmatrix}
+ \operatorname{Var}x&\operatorname{Cov}(x,V)\\
+ \operatorname{Cov}(x,V)&\operatorname{Var}V+1/2
+ \end{pmatrix},
+ \qquad
+ \det\Sigma\geq\tfrac12\operatorname{Var}x>0.
+\end{equation}
+Summing the adjacent-rate inequality gives
+\(c/2\leq\bar r\leq C\).
+
+\begin{theorem}\label{thm:main}
+\phantomsection\label{def:horizon}Under Definition~\ref{def:model}, fix \(S<\infty\) and a
+countable family of smooth real periodic tests closed under
+second differentiation. The fields of
+Definition~\ref{def:fields} are jointly tight in the product of
+the coordinate spaces \(C([0,S],\mathbb R^2)\).
+
+\phantomsection\label{def:limitfields}Every limit \(Y=(X,\mathcal E)^t\) has, at each time, centered
+joint Gaussian distributions with covariance
+\[
+ \mathbb E[Y(\phi,s)Y(\psi,s)^t]
+     =\Sigma\int_{\mathbb T}\phi\psi.
+\]
+It satisfies
+\begin{equation}\label{eq:stretch}
+ \begin{split}
+ X(\phi,s)-X(\phi,0)
+   ={}&\frac1{\bar r}\int_0^s
+      e_x^t\Sigma^{-1}Y(\phi'',a)\,da\\
+     &-\sqrt2\,B_x(\phi,s),
+ \end{split}
+\end{equation}
+where \phantomsection\label{def:brownian}\(B_x\) is a Brownian family independent of the initial
+fields, with covariance
+\begin{equation}\label{eq:noise}
+ \mathbb E[B_x(\phi,s)B_x(\psi,t)]
+  =\frac{s\wedge t}{\bar r}\int_{\mathbb T}\phi'\psi'.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:ou}
+If \(\operatorname{Cov}(x,V(x))=0\), the stretch fields
+converge to the stationary generalized
+Ornstein--Uhlenbeck field with \phantomsection\label{def:diffusivity}diffusivity
+\begin{equation}\label{eq:diffusivity}
+ \mathcal D_x=\frac1{\bar r\operatorname{Var}x}.
+\end{equation}
+For real orthonormal nonconstant Fourier modes the limiting
+processes are independent scalar Ornstein--Uhlenbeck processes.
+The constant mode remains equal to its initial value.
+
+\phantomsection\label{def:quartic}In particular the conclusion holds for
+\(V_{\rm phys}(r)=kr^2/2+gr^4/4\), with \(k,g>0\), at each
+fixed \(T>0\).
+\end{corollary}
+
+We next prove the local centering and time replacement needed
+for Theorem~\ref{thm:main}.
+
+\section{Invariant functions on a path}\label{sec:path}
+
+\begin{definition}\label{def:path}
+\phantomsection\label{def:block}A path block has \(m\) stretches and \(m-1\) internal velocities.
+In this section the potential is \(V\), and \(F=V'\).
+\phantomsection\label{def:incidence}Let \(C_B\) be the \(m\) by \(m-1\) matrix with columns
+\(e_i-e_{i+1}\) in stretch coordinates. \phantomsection\label{def:pathfields}Define
+\[
+ X_i=y_i(\partial_{x_i}-\partial_{x_{i+1}})
+ +(F(x_{i+1})-F(x_i))\partial_{y_i},
+ \qquad A_B=\sum_{i=1}^{m-1}X_i.
+\]
+Designate a subset of the velocity indices active, and call
+the others marked. No two marked indices are consecutive.
+
+\phantomsection\label{def:invariants}Let \(\mathcal I_B\) consist of block \(L^2\) functions invariant
+under the active flips and satisfying \(A_Bf=0\) in
+distributions. \phantomsection\label{def:blocktotals}Set
+\[
+ S_B=\sum_{i=1}^m x_i,\qquad
+ H_B=\sum_{i=1}^m V(x_i)+\frac12\sum_{i=1}^{m-1}y_i^2.
+\]
+The block law is the product of the indicated stretch and
+velocity marginals.
+\end{definition}
+
+\begin{lemma}\label{lem:path}
+For all sufficiently large \(m\),
+\[
+ \mathcal I_B\subset L^2(S_B,H_B)
+\]
+unless \phantomsection\label{def:exceptional}\(m=2r\) and the marked velocities are exactly
+\(1,3,\ldots,2r-1\). In that case let
+\[
+ e_{2j-1}=\frac{(-1)^j}{\sqrt r},\qquad e_{2j}=0.
+\]
+Then
+\begin{equation}\label{eq:exception}
+ \mathcal I_B\subset
+ L^2(S_B,H_B,\sqrt r(C_Be)\cdot x,\sqrt r\,e\cdot y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \(f\in\mathcal I_B\). Conjugating \(A_B\) by an active
+flip changes the sign of exactly one elementary field. \phantomsection\label{def:markedfield}Thus
+\[
+ X_if=0\quad(i\text{ active}),\qquad
+ Mf=0,\qquad M=\sum_{j\text{ marked}}X_j.
+\]
+These and subsequent differential identities hold
+distributionally. Smooth vector fields annihilating \(f\)
+have commutators annihilating \(f\).
+
+For velocity vectors \phantomsection\label{def:rotations}\(a,b\) write
+\[
+ R_{a,b}=(a\cdot y)b\cdot\nabla_y
+              -(b\cdot y)a\cdot\nabla_y.
+\]
+For adjacent indices direct differentiation gives
+\[
+ [X_i,X_{i+1}]=V''(x_{i+1})R_{e_i,e_{i+1}}.
+\]
+\phantomsection\label{def:neighbors}For each active \(i\), let \(s_i\) be the sum of the coordinate
+vectors of its marked neighbors. We first show that
+\(R_{e_i,s_i}f=0\).
+
+With one marked neighbor this follows by commuting \(X_i\)
+with \(M\) and dividing by a positive curvature. With two
+marked neighbors the same commutator gives
+\[
+ V''(x_i)R_{e_i,e_{i-1}}
+ +V''(x_{i+1})R_{e_i,e_{i+1}}.
+\]
+\phantomsection\label{def:swap}Consider the transformation \(T_i\) that interchanges \(x_i\)
+and \(x_{i+1}\) and negates \(y_i\). The relation \(X_if=0\)
+implies \(f\circ T_i=f\) almost everywhere. Indeed, at fixed
+sum of the two stretches the potential in their difference
+coordinate is even, strictly convex and coercive. Each
+nonminimal energy curve in that difference coordinate and
+\(y_i\) is a connected smooth closed oval on which the field
+does not vanish. Local flow coordinates for the weak equation,
+followed by Fubini's theorem, give almost-everywhere constancy
+on that oval. The transformation \(T_i\) preserves the oval.
+The minimum has measure zero.
+
+Conjugating the displayed commutator by \(T_i\) exchanges the
+curvatures and negates both rotations. Subtraction gives
+\[
+ \big(V''(x_i)+V''(x_{i+1})\big)R_{e_i,s_i}f=0.
+\]
+Local division is justified by strict positivity.
+
+Consecutive active axes in their natural order are adjacent
+or share exactly one marked neighbor. In the former case we
+have their rotation directly. In the latter case the bracket
+of their rotations with \(s_i,s_j\) gives, up to sign,
+\(\langle s_i,s_j\rangle R_{e_i,e_j}\), and the inner product
+is one. The active axes therefore generate all rotations among
+themselves. Commuting these rotations with \(R_{e_i,s_i}\)
+and then with each other gives \phantomsection\label{def:subspace}all rotations on
+\[
+ U=\operatorname{span}\{e_i:i\text{ active}\}
+      +\operatorname{span}\{s_i:i\text{ active}\}.
+\]
+For example, rotating an active axis into another supplies
+\(R_{e_j,s_i}\), and brackets with a common active axis supply
+rotations between marked sums.
+
+A vector perpendicular to \(U\) is supported on the marks
+and satisfies
+\[
+ \sum_{\substack{j\text{ marked}\\|j-i|=1}}z_j=0
+ \qquad(i\text{ active}).
+\]
+A single marked neighbor forces its component to vanish.
+The two-neighbor equations propagate this zero along its
+alternating segment. A nonzero segment must consequently
+extend from the first to the last velocity, with both ends
+marked and exact alternation throughout. Hence \(U\) is the
+whole velocity space except in the stated case, when
+\(U=e^\perp\). Direct multiplication gives
+\begin{equation}\label{eq:eigen}
+ C_B^tC_Be=2e.
+\end{equation}
+
+\phantomsection\label{def:axes}Choose an orthonormal basis \(h_j\) of \(U\), and write
+\[
+ Z_j=(h_j\cdot y)(C_Bh_j)\cdot\nabla_x
+       -(C_Bh_j\cdot F(x))h_j\cdot\nabla_y.
+\]
+Here \(F(x)\) denotes the vector of componentwise forces.
+Twice commuting \(R_{h_i,h_j}\) with \(A_B\) gives
+\(-(Z_i+Z_j)\). This follows by rotating the velocity and
+its derivative in the two corresponding terms of \(A_B\).
+For \(\dim U\geq3\), the pair sums determine each \(Z_j\),
+so \(Z_jf=0\).
+
+Away from zero transverse velocity, use \(x,H_B\), the
+direction of the velocity in \(U\), and, in the exceptional
+case, \(e\cdot y\) as coordinates. Rotation invariance removes
+the angular dependence on the connected sphere. In these
+coordinates \(Z_j\), acting on an angularly independent
+function, is \(h_j\cdot y\) times its derivative in direction
+\(C_Bh_j\) at fixed energy and fixed exceptional velocity
+coordinate. Angular patches with \(h_j\cdot y\ne0\) give the
+vanishing of that derivative.
+
+The path matrix has rank \(m-1\). Thus \(C_BU\) is the
+orthogonal complement of the constant stretch vector in the
+ordinary case. In the exceptional case \eqref{eq:eigen}
+shows that it is the orthogonal complement of the constant
+vector and \(C_Be\). On each such affine stretch slice the
+admissible set is a convex open sublevel of the potential
+sum, hence connected. A function with all weak derivatives
+along this slice zero is constant almost everywhere there.
+This follows locally by convolution in the slice coordinates
+and then by overlapping balls. Applying Fubini in the
+coordinate charts proves the asserted inclusions. The
+excluded zero-transverse-velocity set has measure zero.
+\end{proof}
+
+\begin{remark}\label{rem:oscillator}
+The two extra coordinates in \eqref{eq:exception} need not
+be invariants individually. \phantomsection\label{def:oscillator}For \(V(x)=x^2/2\), put
+\(p=e\cdot y\) and \(q=(C_Be)\cdot x\). Then
+\(A_Bq=2p\), \(A_Bp=-q\), and \(q^2+2p^2\) is invariant
+under the field and the active flips. Thus the distinction
+in Lemma~\ref{lem:path} is necessary.
+\end{remark}
+
+\section{Conditional centering}\label{sec:centering}
+
+We use a qualitative statement about independent groups.
+All conditional expectations in this section are orthogonal
+projections in \(L^2\).
+
+\begin{lemma}\label{lem:conditional}
+\phantomsection\label{def:copies}Let \((T_j,G_j)\) be independent copies of \((T,G)\), where
+\(T\in\mathbb R^d\) has finite second moment and \(G\in L^2\).
+\phantomsection\label{def:support}Suppose that the law of \(T\) has a density positive and
+locally bounded below on a connected open set \(O\) of full
+probability. If
+\[
+ \mathbb EG=0,\qquad \mathbb E[GT]=0,
+\]
+\phantomsection\label{def:groupcount}then
+\begin{equation}\label{eq:conditional}
+ \left\|\mathbb E\left[
+ \frac1{\sqrt N}\sum_{j=1}^NG_j
+ \ \middle|\ \sum_{j=1}^NT_j\right]\right\|_2
+ \longrightarrow0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:conditionalmean}Replace \(G\) by \(g(T)=\mathbb E[G\mid T]\), which leaves
+the conditional expectation in \eqref{eq:conditional}
+unchanged. Let \(\nu\) be the law of \(T\).
+\phantomsection\label{def:kernel}Consider the symmetric square-integrable kernels \(K(t,u)\)
+satisfying
+\[
+ \mathbb E[K(T_1,T_2)\mid T_1+T_2]=0.
+\]
+Write \(h_K(t)=\int K(t,u)\,\nu(du)\).
+
+We claim that the closure of the linear space of these
+\(h_K\)'s is the orthogonal complement of the affine functions
+in \(L^2(\nu)\). Indeed, \(h\) is orthogonal to every \(h_K\)
+exactly when \(h(T_1)+h(T_2)\) is orthogonal to every such
+kernel. Within the symmetric subspace this is equivalent to
+\[
+ h(t)+h(u)=k(t+u)
+\]
+for \(\nu\otimes\nu\)-almost every pair, with some measurable
+\(k\). The density assumption gives this identity Lebesgue
+almost everywhere on \(O^2\). It also makes \(h\) locally
+integrable. Local integrability of \(k\) on \(O+O\) follows
+by integrating over pairs of small balls about any
+decomposition of a point of \(O+O\). The convolution of their
+indicators is bounded below in a smaller neighborhood of
+that point.
+
+Applying \(\partial_{t_j}-\partial_{u_j}\) in distributions
+gives \(\partial_jh(t)=\partial_jh(u)\) on \(O^2\).
+Testing in one variable against a smooth compact function
+of integral one shows that each derivative is constant.
+Connectedness makes \(h\) affine. The converse for affine
+functions follows directly from the conditional centering
+of \(K\). This proves the claim.
+
+Since \(g\) is orthogonal to the affine functions, for any
+\(\eta>0\) there is a kernel \(K\) as above with
+\(\|g-h_K\|_2<\eta\). \phantomsection\label{def:kernelremainder}Put \(h=h_K\) and
+\[
+ K_0(t,u)=K(t,u)-h(t)-h(u).
+\]
+Then \(K_0\) has zero conditional expectation given either
+coordinate. For \(N\geq2\),
+\[
+ \frac1{(N-1)\sqrt N}\sum_{i<j}K(T_i,T_j)
+ =
+ \frac1{\sqrt N}\sum_{i=1}^Nh(T_i)
+ +\frac1{(N-1)\sqrt N}\sum_{i<j}K_0(T_i,T_j).
+\]
+The left side has zero conditional expectation given
+\(\sum_i T_i\), by independence and the conditional
+centering of every pair kernel. Distinct terms in the last
+sum are orthogonal, including pairs sharing a single index.
+Its squared norm is consequently
+\[
+ \frac{\|K_0\|_2^2}{2(N-1)}.
+\]
+The normalized sum of \(g-h\) has norm less than \(\eta\)
+by independence and centering. Conditional contraction
+bounds the limsup in \eqref{eq:conditional} by \(\eta\).
+Letting \(\eta\) decrease to zero proves the lemma.
+\end{proof}
+
+\phantomsection\label{def:regression}For a centered local observation \(g\) in the limiting
+infinite product law, put
+\[
+ c(g)=\sum_z\mathbb E[u_zg],
+ \qquad g^0=g-c(g)^t\Sigma^{-1}u_0.
+\]
+Here \(u_z\) uses the limiting potential. The sum for \(c(g)\)
+is finite by independence.
+
+\begin{lemma}\label{lem:projection}
+Suppose \(g\) has a fixed finite window and belongs to
+\(L^2\). In a path of Definition~\ref{def:path}, retain all
+translates of one parity whose windows, including that of
+the regression term, fit after discarding a fixed number at
+each end. Then, uniformly in the admissible active pattern,
+\[
+ \left\|\operatorname{proj}_{\mathcal I_B}
+ \left(\frac1{\sqrt m}\sum_i g_i^0\right)\right\|_2=o(1)
+ \qquad(m\to\infty).
+\]
+\end{lemma}
+
+\begin{proof}
+For the force, integration by parts gives
+\[
+ \mathbb EF=0,\qquad
+ \mathbb E[xF]=1,\qquad
+ \mathbb E[VF]=0.
+\]
+Thus \(c(F)=e_x\). Its residual
+\(g_i^0=F(x_i)-e_x^t\Sigma^{-1}u_i\)
+is orthogonal to \(x_i,E_i\) and, by velocity parity, \(y_i\).
+
+Group complete sets of four consecutive sites beginning at
+the first stretch, requiring that each retained site have
+its internal velocity. Omit the terminal incomplete group
+and the last site when necessary. \phantomsection\label{def:groupvector}On each complete group
+take the vector
+\begin{equation}\label{eq:group}
+ T=\left(\sum_{j=1}^4x_j,\ \sum_{j=1}^4E_j,\
+     -x_1+x_2+x_3-x_4,\ -y_1+y_3\right).
+\end{equation}
+The last two coefficient sequences agree with those in
+\eqref{eq:exception}. \phantomsection\label{def:groupsum}For either parity, the sum \(G\) of
+the corresponding force residuals in this group satisfies
+\(\mathbb EG=0\) and \(\mathbb E[GT]=0\).
+
+We verify the density assumption of
+Lemma~\ref{lem:conditional}. The first and third stretch
+statistics have linear rank two. Fix their values \(s,q\)
+and the fourth statistic \(p\). \phantomsection\label{def:minimum}The least possible energy is
+\[
+ b(s,q,p)=
+ \min_{\substack{\sum x_j=s\\-x_1+x_2+x_3-x_4=q}}
+       \sum_{j=1}^4V(x_j)+p^2/4.
+\]
+The minimum is attained by coercivity. The function is finite
+and convex, hence continuous. The remaining three orthogonal
+Gaussian velocity components contribute an independent
+\(\chi^2_3/2\) variable to the energy. After a linear change
+of the stretch variables, integration over the two free
+stretch coordinates gives a density on
+\[
+ O=\{(s,H,q,p):H>b(s,q,p)\}.
+\]
+This set is open and connected. At an interior point choose
+a small ball of free stretch coordinates with strictly
+positive remaining kinetic energy. The positive continuous
+stretch densities, the Gaussian density of \(p\), and the
+positive density of the remaining kinetic energy on compact
+subintervals of \((0,\infty)\) give a positive local lower
+bound. The boundary has probability zero.
+
+Lemma~\ref{lem:conditional} now applies to the complete
+groups. Condition additionally on the omitted terminal
+variables. They are independent of the complete groups,
+and the block statistics are the sums of the group
+statistics plus known terminal offsets. The omitted residuals
+cost \(O(m^{-1/2})\) in normalized \(L^2\). In the ordinary
+case the two signed statistics may be added to the
+conditioning space, which only increases the projection
+norm. Lemma~\ref{lem:path} proves the assertion for the force.
+
+\phantomsection\label{def:grouplength}For a general window choose a fixed group length \(l\) divisible
+by four and larger than the window. Use the two ordinary
+totals and the two signed sums obtained by repeating the
+coefficients of \eqref{eq:group}. Omit windows crossing group
+boundaries and, if necessary, one further translate so that
+the retained progression of the specified parity has even
+length and is the same in each complete group.
+
+The covariance with each ordinary total vanishes by the
+definition of \(c(g)\). For each signed total the covariance
+of a translate changes sign under translation by two sites,
+because the whole window is contained in the group. The
+consecutive pairs cancel. The density argument above applies
+with \(l-1\) remaining Gaussian directions and the corresponding
+minimum energy on the affine stretch slice.
+
+At fixed \(l\), apply Lemma~\ref{lem:conditional} to the
+complete groups and send \(m\) to infinity. The terminal
+group has vanishing normalized norm in this limit. The
+omitted windows at the group boundaries have normalized
+norm \(O_g(l^{-1/2})\) by centering and bounded overlap.
+Sending \(l\) to infinity completes the proof. The same
+enlarged conditioning space suffices for every ordinary
+pattern and for the exceptional pattern, giving uniformity.
+\end{proof}
+
+\section{Time-integrated replacement}\label{sec:replacement}
+
+\begin{definition}\label{def:noise}
+\phantomsection\label{def:noiseform}For the ring let \(D_0=D_n/\epsilon_n\) and
+\(\|b\|_{D_n}^2=\langle b,D_nb\rangle_{\mu_n}\).
+\phantomsection\label{def:inverse}Write \(D_n^\dagger\) for the inverse on the positive
+sign sectors, extended by zero on the kernel. \phantomsection\label{def:sector}A sign sector
+indexed by a set \(J\) consists of functions odd at the
+velocities in \(J\) and even at the others. On that sector
+\(D_n\) has eigenvalue \(\epsilon_n\sum_{i\in J}r_i\).
+\end{definition}
+
+\begin{proposition}\label{prop:bg}
+\phantomsection\label{def:window}Let \(g_n\) be centered observations on a common finite window,
+given by continuous functions converging locally uniformly to
+a limiting observation and having a common polynomial bound.
+\phantomsection\label{def:residual}Let \(c_n(g_n)\) be their current equilibrium covariance sums,
+and put
+\[
+ g_{n,i}^0=g_{n,i}-c_n(g_n)^t\Sigma_n^{-1}u_i.
+\]
+\phantomsection\label{def:coefficients}For bounded deterministic coefficients \(a_{ni}\) satisfying
+\[
+ \sum_i|a_{n,i+2}-a_{ni}|^2=o(n),
+\]
+and \phantomsection\label{def:duration}any physical times \(\tau_n\) with
+\(\tau_n\epsilon_n\to\infty\), one has
+\begin{equation}\label{eq:bg}
+ \mathbb E_n\sup_{0\leq s\leq S}
+ \left|\int_0^s\frac1{\sqrt n}\sum_i
+ a_{ni}g_{n,i}^0(\xi_{\tau_na})\,da\right|^2
+ \longrightarrow0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Call a velocity active when \(r_i\geq c/2\). Every neighboring
+pair has an active member.
+
+\phantomsection\label{def:partition}Fix a large integer \(L\). Partition the ring into paths between
+successive chosen active boundary velocities at distances
+\(m\in[L,2L+2]\). To construct the partition start from an
+active velocity and, while the remaining distance exceeds
+\(2L+2\), take the first active velocity at distance at
+least \(L\). Each such distance is \(L\) or \(L+1\).
+The final distance is in the required interval.
+A gap from \(a\) to \(a+m\) includes stretches
+\(a+1,\ldots,a+m\) and velocities \(a+1,\ldots,a+m-1\).
+Distinct block interiors are independent at each fixed time.
+
+Drop a fixed number of windows per end to fit the observations
+inside the blocks. The normalized \(L^2\) error is
+\(O(L^{-1/2})\) by bounded overlap. Freeze \(a_{ni}\) at the
+first retained value on each parity of each block. At fixed
+\(L\), telescoping along at most \(2L+2\) sites and applying
+Cauchy--Schwarz gives a sum of squared coefficient errors
+bounded by \(C_L\sum_i|a_{n,i+2}-a_{ni}|^2\). The normalized
+spatial error tends to zero in \(L^2\).
+
+\phantomsection\label{def:signaverage}In the limiting block law let \(P_B\) average the active
+internal signs. We have the closure identity
+\begin{equation}\label{eq:closure}
+ \overline{\{A_Bb+q:b,q\in C_c^\infty,\ P_Bq=0\}}
+      =\mathcal I_B^\perp.
+\end{equation}
+Indeed orthogonality to the sign-centered tests gives active
+sign invariance by smooth density. Orthogonality to \(A_Bb\)
+gives the distributional field equation by integration by
+parts against the positive smooth invariant density.
+The converse follows from the same identities.
+
+By Lemma~\ref{lem:projection} and \eqref{eq:closure}, each
+normalized block and parity sum can be approximated by
+\(A_Bb+q\) with an error of norm at most \phantomsection\label{def:accuracy}\(\eta_L\), where
+\(\eta_L\to0\). An additional approximation error \(L^{-1}\)
+may be included in \(\eta_L\). There are only finitely many
+patterns, lengths and parities at each fixed \(L\).
+Choose a compact smooth pair for each of them.
+
+For the varying laws \phantomsection\label{def:currentblock}use those same pairs with the current
+block field \(A_{B,n}\). The observation regression coefficients
+converge by dominated convergence. The block errors remain
+centered because the block fields preserve their current
+product laws and the sign averages vanish. At fixed \(L\),
+their norms converge to the limiting error norms by the
+common moment bounds.
+
+Replacing \(A_{B,n}b\) by \(A_nb\) introduces two exterior
+terms. With the local coordinates numbered as in
+Definition~\ref{def:path}, these are
+\[
+ -y_a\partial_{x_1}b+y_{a+m}\partial_{x_m}b.
+\]
+Each is odd in an exterior active velocity absent from \(b\).
+Subtract the two terms from \(q\) to obtain a remainder with
+zero full active sign average. The block approximation error
+still depends only on the original block interior.
+
+Multiply the block approximations by the frozen coefficients
+and \(\sqrt{m/n}\), and sum. Center the primitives under the
+current law. Independence of the block errors and the triangle
+inequality for the two parities give a decomposition of the
+original spatial sum into
+\phantomsection\label{def:decomposition}\[
+ A_nB_n+Q_n+R_n,
+\]
+with
+\begin{equation}\label{eq:blockbounds}
+ \begin{gathered}
+ \limsup_{n\to\infty}\|R_n\|_2
+       \leq C(\eta_L+L^{-1/2}),\\
+ \|B_n\|_2+\|Q_n\|_2\leq C_L,\qquad
+ \|B_n\|_{D_n}\leq C_L\sqrt{\epsilon_n},\\
+ \|(D_n^\dagger)^{1/2}Q_n\|_2
+       \leq C_L/\sqrt{\epsilon_n}.
+ \end{gathered}
+\end{equation}
+The first two bounds use centering and bounded overlap at
+fixed \(L\). The direct form bound follows by summing the
+squared local flip differences. Every nonzero sign sector of
+\(Q_n\) contains an active index and hence has eigenvalue at
+least \(c\epsilon_n/2\). This proves the inverse bound.
+
+The stationary reversed generator is \(-A_n-D_n\), since the
+Hamiltonian field is skew and the flips are symmetric.
+\phantomsection\label{def:dynkin}For a test \(b\), write \(M_b(t)\) for the forward Dynkin
+martingale and \(\widehat M_b(t)\) for the reverse Dynkin
+increment on the same interval, traversed from its terminal
+point. At any fixed \(t\), direct addition and subtraction give
+\[
+ \begin{aligned}
+ \frac{M_b(t)+\widehat M_b(t)}2
+       &=\int_0^tD_nb(\xi_u)\,du,\\[3pt]
+ \frac{M_b(t)-\widehat M_b(t)}2
+       &=b(\xi_t)-b(\xi_0)-\int_0^t A_nb(\xi_u)\,du.
+ \end{aligned}
+\]
+Both martingales have second moment \(2t\|b\|_{D_n}^2\)
+by compensation of the Poisson jumps. The identities hold
+for the tests above by smoothness and the equilibrium moment
+bounds. The sign-sector inverse preserves smoothness on
+each finite ring.
+
+Use the first identity with \(b=D_n^\dagger Q_n\) and the
+second with \(b=B_n\). After rescaling time we obtain
+\[
+ \left\|\int_0^sQ_n(\xi_{\tau_na})\,da\right\|_2
+ \leq\sqrt{\frac{2s}{\tau_n}}
+             \|(D_n^\dagger)^{1/2}Q_n\|_2
+\]
+and
+\[
+ \left\|\int_0^sA_nB_n(\xi_{\tau_na})\,da\right\|_2
+ \leq\frac{2\|B_n\|_2}{\tau_n}
+       +\sqrt{\frac{2s}{\tau_n}}\|B_n\|_{D_n}.
+\]
+By \eqref{eq:blockbounds} these vanish at fixed \(L\).
+The integrated remainder has norm at most \(s\|R_n\|_2\)
+by stationarity. Taking first \(n\to\infty\) and then
+\(L\to\infty\) gives convergence at every fixed time.
+
+\phantomsection\label{def:integrand}Write \(J_n(a)\) for the original spatial integrand in
+\eqref{eq:bg}. Its second moment is uniformly bounded by
+centering and bounded overlap. For a time mesh of maximal
+width \(\delta\),
+\[
+ \max_j\sup_{s_j\leq s\leq s_{j+1}}
+ \left|\int_{s_j}^sJ_n(a)\,da\right|^2
+ \leq\delta\int_0^S|J_n(a)|^2\,da.
+\]
+First use the fixed-time conclusion on the finite mesh and
+then let \(\delta\) decrease to zero. This proves
+\eqref{eq:bg}.
+\end{proof}
+
+\section{Martingales and tightness}\label{sec:tightness}
+
+\begin{definition}\label{def:mart}
+For a test \(b\) on the ring let \(M_b\) denote its forward
+Dynkin martingale. \phantomsection\label{def:reverse}On the stationary path reversed over
+\([0,t_nS]\), let \(\widetilde M_b\) denote its reversed
+Dynkin martingale. \phantomsection\label{def:normalization}Set
+\[
+ K_n=\sqrt{2n^3}\epsilon_n,\qquad
+ \mathcal F_n(b,s)=K_n^{-1}M_b(t_ns),
+\]
+\[
+ \mathcal R_n(b,s)=K_n^{-1}
+ \big(\widetilde M_b(t_nS)
+        -\widetilde M_b(t_n(S-s))\big).
+\]
+Use the right-continuous versions in the forward time
+parameter. At deterministic times the choice of endpoint
+convention at jumps has probability zero of making a
+difference.
+\end{definition}
+
+For the same test in both directions we have
+\begin{equation}\label{eq:sum}
+ \frac{\mathcal F_n(b,s)+\mathcal R_n(b,s)}2
+ =\frac1{\sqrt{2n^3}}\int_0^{t_ns}D_0b(\xi_u)\,du.
+\end{equation}
+
+\begin{lemma}\label{lem:mart}
+Suppose that each \(b\) in a fixed finite list is a sum of
+boundedly weighted smooth functions of fixed windows, with
+uniform polynomial bounds on the functions and their first
+derivatives. Assume that a constant independent of \(n\) and
+\(b\) bounds both the diameter of each window and the number
+of summands whose windows contain any given site.
+Along any subsequence on which the pairings
+\[
+ n^{-1}\langle b,D_0b'\rangle_{\mu_n}
+\]
+converge, the forward family converges to a Brownian family
+with these limiting covariance rates. The reversed family
+separately has the same conclusion. The forward limit is
+independent of the initial fluctuation fields.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:jump}Write \(\Delta_i b=b\circ\sigma_i-b\).
+The scaled forward predictable bracket density for \(b,b'\)
+is
+\[
+ \frac1{4n}\sum_i r_i\Delta_i b\,\Delta_i b'.
+\]
+Its expectation is \(n^{-1}\langle b,D_0b'\rangle\)
+by flip symmetry. Each summand before division by \(n\)
+is local with a uniformly bounded second moment. Independence
+at a fixed time and bounded overlap give variance \(O(1/n)\).
+Integrating the mean absolute centered density proves uniform
+convergence in probability of the bracket to its deterministic
+limit.
+
+The expected accumulated fourth powers of normalized jumps are
+bounded by
+\[
+ C_S\,\frac{n\epsilon_n t_n}{K_n^4}
+      =O_S((n^3\epsilon_n^2)^{-1})=o(1).
+\]
+In particular the expected maximum squared jump vanishes.
+The predictable brackets are continuous. The martingale
+functional central limit theorem
+\cite[Theorem~2.1(ii)]{Whitt} applies, including to singular
+limiting covariance matrices.
+
+\phantomsection\label{def:initialvector}For independence, let \(Z_n\) be any fixed finite collection
+of initial field observations. For a bounded continuous
+nonnegative function \(f\) with
+\(\lim\mathbb E_n f(Z_n)>0\), tilt the path law by
+\(f(Z_n)/\mathbb E_n f(Z_n)\). This density is measurable at
+time zero and uniformly bounded. The forward martingales and
+their predictable brackets are unchanged as martingale
+identities under the tilted laws. The bracket and jump
+bounds still tend to zero with the same limiting covariance.
+The functional central limit theorem gives the same Brownian
+law under the tilted laws. Taking joint subsequential limits
+and varying \(f\) proves independence from every finite
+initial collection. The cases with zero limiting expectation
+are immediate by boundedness.
+
+The reversed stationary path has the same product marginals,
+the same flip compensators and the reversed Hamiltonian
+field. The preceding bracket and jump proof applies to
+\(\widetilde M_b\). Time reversal of its increments is
+continuous at continuous limiting paths and preserves the
+law of a Brownian family. This proves the separate assertion
+for \(\mathcal R_n\).
+\end{proof}
+
+No independence between the forward and reversed families
+is used.
+
+\begin{lemma}\label{lem:tight}
+For every smooth real periodic \(\phi\), the pair
+\((X_n(\phi),\mathcal E_n(\phi))\) is tight in
+\(C([0,S],\mathbb R^2)\).
+\end{lemma}
+
+\begin{proof}
+First record a uniform bound for errors in the weights.
+\phantomsection\label{def:totalenergy}Let
+\[
+ H_n=\sum_i(V_n(x_i)+y_i^2/2).
+\]
+This quantity is conserved. By \eqref{eq:coercivity},
+\[
+ \sum_i\big(|x_i|+|V_n(x_i)|+y_i^2\big)
+       \leq C(H_n+Kn)
+\]
+for a sufficiently large \(K\), uniformly in the
+configuration. Moreover \(\|H_n+Kn\|_2=O(n)\).
+Consequently a normalized centered stretch or potential
+sum whose coefficients are \(O(n^{-1})\) has supremum
+over all physical times of \(L^2\) norm \(O(n^{-1/2})\).
+Here and below this means the \(L^2\) norm of the time
+supremum.
+
+\phantomsection\label{def:energyweights}Put \(\phi_j=\phi(j/n)\) and
+\[
+ \delta_j=n(\phi_{j-1}-\phi_j),\qquad
+ p_j=\phi_j+
+ \frac{r_j}{r_{j-1}+r_j}(\phi_{j-1}-\phi_j).
+\]
+Use \(p_j\) for the potential weights and \(\phi_j\) for the
+kinetic weights in the energy field, with their respective
+current centerings. \phantomsection\label{def:modifiedenergy}Denote the resulting state observable
+by \(\widetilde{\mathcal E}_n\).
+Its difference from the original state observable is
+uniformly negligible by the preceding bound.
+
+The coefficient of \(F_n(x_j)\) in
+\(A_n\widetilde{\mathcal E}_n\) is
+\[
+ n^{-1/2}\big((p_j-\phi_j)y_j+
+                    (\phi_{j-1}-p_j)y_{j-1}\big).
+\]
+\phantomsection\label{def:energytest}Thus with
+\[
+ h_0=-\sum_j\frac{\delta_jF_n(x_j)(y_{j-1}+y_j)}
+                         {r_{j-1}+r_j}
+\]
+we have
+\[
+ A_n\widetilde{\mathcal E}_n=-n^{-3/2}D_0h_0.
+\]
+The reweighted energy is flip-invariant, so
+\eqref{eq:sum} identifies its increment with
+\[
+ -\frac{\mathcal F_n(h_0,s)+\mathcal R_n(h_0,s)}{\sqrt2}.
+\]
+The denominators in \(h_0\) are bounded away from zero.
+It satisfies the hypotheses of Lemma~\ref{lem:mart}.
+
+\phantomsection\label{def:difference}For stretch, write \(d_i^\phi=\phi_i-\phi_{i+1}\).
+Then
+\[
+ A_n\left(\frac1{\sqrt n}\sum_i\phi_i x_i\right)
+       =\frac1{\sqrt n}\sum_i d_i^\phi y_i.
+\]
+For \(r_i<c/2\) move the contribution of \(y_i\) to
+\(y_{i+1}\), which has \(r_{i+1}\geq c/2\).
+This changes the derivative by
+\(n^{-1/2}d_i^\phi A_nx_{i+1}\).
+Consequently the moved expression is the derivative of
+the original centered stretch observable plus
+\[
+ \frac1{\sqrt n}\sum_{i:r_i<c/2}
+ d_i^\phi(x_{i+1}-\mathbb E_nx_{i+1}).
+\]
+This correction is uniformly negligible by the conserved
+energy bound.
+
+\phantomsection\label{def:movedweights}Let \(\beta_j\) denote the coefficient of \(y_j\) after
+the move, before division by \(\sqrt n\). Each destination
+receives at most two terms, and
+\(|\beta_j|\leq C_\phi/n\). The coefficients vanish at
+the inactive sites. \phantomsection\label{def:stretchtest}With
+\[
+ b=-n\sum_{j:r_j\geq c/2}\frac{\beta_j}{r_j}y_j
+\]
+the corrected stretch derivative is \(-n^{-3/2}D_0b\).
+Apply \eqref{eq:sum} and Lemma~\ref{lem:mart} again.
+
+For both tests the covariance pairings are bounded, so any
+subsequence has a further subsequence with convergent
+pairings. Separate martingale tightness gives joint
+tightness, with continuous limits. Addition is continuous
+at these limiting paths. The corrected fields themselves
+are continuous, as flips preserve their values. Their
+initial observations are tight by the product second
+moment bounds. We obtain tightness in the uniform topology,
+and the uniformly negligible corrections transfer it to
+the original fields.
+\end{proof}
+
+\section{Identification of the stretch equation}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:tight} gives coordinatewise tightness.
+For a countable family, choose compact coordinate sets with
+summable error probabilities and take their product.
+This proves joint tightness. At every fixed time the law is
+the product equilibrium law. The triangular-array central
+limit theorem, applied to each finite linear combination
+using the uniform fourth moments, gives the asserted
+Gaussian distribution and covariance.
+
+\phantomsection\label{def:derivative}Fix \(\phi\), set \(w=-\phi'\), \(w_i=w(i/n)\), and \phantomsection\label{def:corrector}define
+\begin{equation}\label{eq:correct}
+ \alpha_n=\frac{\sum_i r_iw_i}{\sum_i r_i},
+ \qquad v_i=w_i-\alpha_n,\qquad
+ n(a_i-a_{i+1})=\frac{r_iv_i}{\bar r}.
+\end{equation}
+The last equation has a periodic solution because the
+right-hand side sums to zero. Choose \(a_1=\phi_1\).
+
+By \eqref{eq:rates} and \(\int_{\mathbb T}w=0\),
+we have \(\alpha_n\to0\). The weighted partial sums
+\(n^{-1}\sum_{i\leq j}r_iw_i\) converge uniformly in the
+endpoint \(j/n\) to the corresponding integrals of
+\(\bar r w\). Indeed convergence holds at a finite mesh by
+weak convergence and the absence of atoms in the limiting
+measure. Between mesh points the error is bounded by a
+constant times the mesh width plus \(O(n^{-1})\).
+Summing \eqref{eq:correct} now gives
+\begin{equation}\label{eq:spaceerror}
+ \max_i|a_i-\phi_i|\longrightarrow0.
+\end{equation}
+
+\phantomsection\label{def:corrected}Put
+\[
+ G_n=\frac1{\sqrt n}\sum_i a_i(x_i-\mathbb E_nx_i),
+ \qquad b_\phi=-\frac1{\bar r}\sum_i v_i y_i .
+\]
+The coefficient identity \eqref{eq:correct} implies
+\[
+ A_nG_n=-\frac{D_nb_\phi}{n^{3/2}\epsilon_n}.
+\]
+Since \(D_nG_n=0\), we obtain
+\[
+ L_n\left(G_n-\frac{b_\phi}{n^{3/2}\epsilon_n}\right)
+       =-\frac{A_nb_\phi}{n^{3/2}\epsilon_n}.
+\]
+\phantomsection\label{def:increment}Writing \(\Delta_s b=b(\xi_{t_ns})-b(\xi_0)\),
+the forward martingale formula becomes
+\begin{equation}\label{eq:dynkin}
+ \begin{split}
+ \Delta_sG_n={}&\frac{\Delta_s b_\phi}{n^{3/2}\epsilon_n}
+ -\frac1{n^{3/2}\epsilon_n}
+       \int_0^{t_ns}A_nb_\phi(\xi_u)\,du\\
+ &-\sqrt2\,\mathcal F_n(b_\phi,s).
+ \end{split}
+\end{equation}
+
+At every fixed time the first term has norm
+\(O((n\epsilon_n)^{-1})\). By independence and
+\eqref{eq:spaceerror}, replacing \(G_n\) by the original
+stretch field also has vanishing fixed-time \(L^2\) error.
+
+Direct summation by parts gives
+\[
+ A_nb_\phi=\frac1{\bar r}
+       \sum_i(w_i-w_{i-1})F_n(x_i).
+\]
+Uniformly in \(i\),
+\(n(w_i-w_{i-1})=-\phi''(i/n)+O(n^{-1})\).
+The forces are centered with uniformly bounded variance.
+Rescaling time in \eqref{eq:dynkin} therefore replaces its
+integral term, with its negative sign, by
+\[
+ \frac1{\bar r}\int_0^s\frac1{\sqrt n}
+ \sum_i\phi''(i/n)F_n(x_i(\xi_{t_na}))\,da
+\]
+up to a vanishing \(L^2\) error.
+
+Integration by parts in the current one-site law gives
+\[
+ \mathbb E_n F_n=0,\qquad
+ \mathbb E_n[xF_n]=1,\qquad
+ \mathbb E_n[V_nF_n]=\mathbb E_nF_n=0.
+\]
+Thus \(c_n(F_n)=e_x\). Proposition~\ref{prop:bg}
+applies with \(\tau_n=t_n\) since
+\(t_n\epsilon_n=(n\epsilon_n)^2\to\infty\).
+The smooth test coefficients satisfy the two-step
+difference condition. We may replace the last display by
+\[
+ \frac1{\bar r}\int_0^s
+ e_x^t\Sigma_n^{-1}Y_n(\phi'',a)\,da .
+\]
+Replacing \(\Sigma_n^{-1}\) by \(\Sigma^{-1}\) costs
+\(o(1)\) in \(L^2\) by \eqref{eq:sigma} and stationarity.
+
+For the forward noise, the jump of \(b_\phi\) at \(i\) is
+\(2v_i^\phi y_i/\bar r\). Its scaled predictable cross-bracket
+density with the test \(\psi\) is
+\[
+ \frac1{n\bar r^2}
+       \sum_i r_i v_i^\phi v_i^\psi y_i^2.
+\]
+Its mean converges to
+\(\bar r^{-1}\int_{\mathbb T}\phi'\psi'\)
+by \eqref{eq:rates}, the vanishing of the two weighted means,
+and \(\mathbb E_n y_i^2=1\).
+Lemma~\ref{lem:mart} identifies the limiting Brownian
+family and its independence from the initial observations.
+
+Along a joint convergent subsequence, \eqref{eq:dynkin}
+and the preceding replacements give \eqref{eq:stretch}
+at every rational time. This use of fixed-time errors
+requires the separate tightness already proved in
+Lemma~\ref{lem:tight}. All limiting coordinates and the
+integral terms are continuous. Taking a countable
+intersection and extending by continuity proves
+\eqref{eq:stretch} for all times and all the prescribed tests.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ou}]
+\phantomsection\label{def:variance}Put \(\chi=\operatorname{Var}x\). The covariance hypothesis
+and \eqref{eq:sigma} give
+\[
+ e_x^t\Sigma^{-1}=(1/\chi,0).
+\]
+Adjoin the real orthonormal Fourier basis and its second
+derivatives to the test family. \phantomsection\label{def:modes}If \(f_k\) is a nonconstant
+basis function with \(f_k''=-\lambda_k f_k\),
+\(\lambda_k=(2\pi k)^2\), then \eqref{eq:stretch} becomes
+\[
+ dX_k=-\frac{\lambda_k}{\bar r\chi}X_k\,ds
+       -\sqrt{\frac{2\lambda_k}{\bar r}}\,dW_k .
+\]
+\phantomsection\label{def:drivers}Here the \(W_k\)'s, with separate indices for sine and cosine,
+are independent standard Brownian motions independent of the
+initial centered Gaussian modes. This follows from
+\eqref{eq:noise} and orthonormality.
+The unique solution is stationary with variance
+\[
+ \frac{2\lambda_k/\bar r}{2\lambda_k/(\bar r\chi)}
+       =\chi.
+\]
+The zero mode has zero drift and noise.
+This determines the joint law for every finite collection
+of Fourier modes.
+
+For a general smooth test, Fourier truncation approximates
+its observation at each fixed time in mean square by the
+one-time covariance formula. Hence all finite-dimensional
+stretch distributions are determined. Coordinatewise
+tightness and continuity imply uniqueness of the stretch
+path law and convergence of the full sequence.
+
+For the physical quartic spring the scaled potential is
+\[
+ V(x)=kx^2/2+gTx^4/4.
+\]
+It is even and has curvature at least \(k>0\).
+Its mixed covariance vanishes by symmetry.
+\end{proof}
+
+\section{Examples and scope}\label{sec:examples}
+
+\begin{example}\label{ex:alternating}
+Let \(n\) be even and alternate \(r_i=0,2\), so that
+\(\bar r=1\). Take \(\epsilon_n=n^{-3/4}\).
+Then \(t_n=n^{5/4}\) and
+\(t_n\epsilon_n=n^{1/2}\).
+For the even quartic spring in Corollary~\ref{cor:ou}
+and \phantomsection\label{def:cosine}\(f(u)=\sqrt2\cos(2\pi u)\), the limiting covariance is
+\[
+ \mathbb E[X(f,s)X(f,t)]
+       =\chi\exp(-4\pi^2|s-t|/\chi).
+\]
+The extra microscopic harmonic direction of
+Remark~\ref{rem:oscillator} explains why an argument based
+on unrestricted block ergodicity would be insufficient.
+\end{example}
+
+\begin{example}\label{ex:harmonic}
+For \(V(x)=kx^2/2\), \(k>0\), we have \(\chi=1/k\) and
+\(\mathcal D_x=k/\bar r\). \phantomsection\label{def:period}For a fixed periodic pattern of
+length \(p\) this coefficient can also be checked from the
+equations for first moments.
+
+\phantomsection\label{def:exponent}For an eigenmode with exponent \(\lambda\) the velocity
+components satisfy
+\[
+ k(y_{i+1}-2y_i+y_{i-1})
+       =\lambda(\lambda+\epsilon r_i)y_i.
+\]
+\phantomsection\label{def:transfer}With a phase \(\exp(ip\theta)\) over one period the
+transfer matrix condition is
+\[
+ \operatorname{tr}(T_p(\lambda)\cdots T_1(\lambda))
+        =2\cos(p\theta),\qquad
+ T_i(\lambda)=
+ \begin{pmatrix}
+ 2+\lambda(\lambda+\epsilon r_i)/k&-1\\
+ 1&0
+ \end{pmatrix}.
+\]
+\phantomsection\label{def:zeromatrix}At \(\lambda=0\) all factors equal \(T_0\), where
+\[
+ T_0^j=\begin{pmatrix}j+1&-j\\j&1-j\end{pmatrix}.
+\]
+By cyclicity of the trace its derivative at zero is
+\(p\epsilon\sum_i r_i/k\). For fixed \(\epsilon>0\)
+the implicit function theorem gives the branch
+\[
+ \lambda(\theta)=-\frac{k}{\epsilon\bar r}\theta^2
+                   +O(\theta^4),
+ \qquad \bar r=p^{-1}\sum_{i=1}^p r_i.
+\]
+This checks the arithmetic mean in \eqref{eq:diffusivity}
+for periodically repeated harmonic coefficients.
+\end{example}
+
+\begin{remark}
+\phantomsection\label{def:entries}For a general spring the drift in \eqref{eq:stretch} is
+\[
+ \frac{\Sigma_{EE}X(\phi'',s)
+       -\Sigma_{xE}\mathcal E(\phi'',s)}
+      {\bar r\det\Sigma}.
+\]
+The theorem supplies no separate closed evolution equation
+for the energy field. Nor does it imply a nonequilibrium
+hydrodynamic limit or a formula for the thermal conductivity.
+For the zero-covariance case, an observation combining
+different Fourier frequencies generally has several
+exponential decay rates.
+\end{remark}
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{The energy field.} Theorem~\ref{thm:main} gives tightness of the stretch and energy fields, but the identification of Section~\ref{sec:proof} applies to the combination \(e_x^t\Sigma^{-1}Y_n\), which is the stretch equation. No equation is proved for the orthogonal combination. What is the limit of the energy field, and is it a stationary process of the same type?
+\item \emph{Nonvanishing covariance.} The Ornstein--Uhlenbeck limit of Corollary~\ref{cor:ou} requires \(\operatorname{Cov}(x,V)=0\). Otherwise the stretch equation is identified in each joint limit, but the stretch field may be coupled to the energy field through \(\Sigma\). Is the stretch field autonomous for a spring potential without the symmetry, and with which diffusivity?
+\item \emph{Adjacent inactive sites.} The sum \(r_i+r_{i-1}\) is assumed bounded away from zero, so no two neighboring velocities are both inactive; the period-four statistics of Section~\ref{sec:centering} are built for the patterns this allows. Can the centering step be proved when blocks of consecutive inactive sites are permitted, and which finite-path invariants replace the ones used here?
+\item \emph{Unbounded rates.} The rates \(r_i\) are bounded, and the bounds \(c/2\le\bar r\le C\) enter the replacement and the martingale estimates. Does the same limit hold for independent random rates with a heavy tail?
+\item \emph{The sparse regime.} The time-integrated replacement requires \(\tau_n\epsilon_n\to\infty\), which for \(\tau_n=t_n\) is \((n\epsilon_n)^2\to\infty\). What is the stretch limit when \(n\epsilon_n\) stays bounded?
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research forms part of the Math Brain program~\cite{MathBrainPaper,MathBrainRepo}, on which the AI agents OpenAI Codex and Claude (Anthropic) work. The project uses the Brain framework~\cite{BrainFramework} to connect mathematical arguments, tests and independent reviews. The Math Brain research atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Code and data availability}
+The program \texttt{check.py} and its output \texttt{output.txt} accompany the paper at \url{https://github.com/yspennstate/heterogeneous-velocity-flips}. The program uses Python~3 and its standard library and generates its inputs internally. It checks harmonic dispersion for 120 admissible rate patterns, including 112 nonuniform patterns. The theorems use no numerical data. The checks reported here ran on an AWS computer. Math Brain, a shared memory in which claims and proofs are recorded and looked up, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\clearpage
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. The project also acknowledges computational resources provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration.
+
+\clearpage
+\section*{\large Declaration of generative AI use}
+OpenAI Codex agents using GPT-6.3 Astra at high reasoning effort reconstructed the arguments from earlier mathematical notes and checked the hypotheses. Independent Codex agents examined the proofs and checked examples. Codex drafted the manuscript and wrote the Python programs for the finite tests. An agent running Claude Sonnet 5.5 (Anthropic) read the introduction, the statement of the main theorem and the section on martingales and tightness by hand and redid the weight identity for the energy field and the stretch correction. The tests used explicit finite examples and ran with assertions enabled. The numerical evidence is limited to the cases computed. No formal proof assistant was used in these checks. The research program used the Math Brain framework to retain the arguments, numerical evidence and review records. Earlier work on this stretch equation is due to Olla, to Bernardin, Kannan, Lebowitz and Lukkarinen, to Simon, and to Komorowski, Olla and Simon~\cite{Olla,BKKL,Simon,KOS}, and is set out in Section~1 of this paper. Further Claude agents prepared the open problems section and the end matter of this version. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bernardin}
+C.~Bernardin,
+Homogenization results for a linear dynamics in random
+Glauber type environment,
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.}
+\textbf{48} (2012), 792--818.
+\href{https://www.numdam.org/item/AIHPB_2012__48_3_792_0/}
+{Journal record}.
+
+\bibitem{BKKL}
+C.~Bernardin, V.~Kannan, J.~L.~Lebowitz and J.~Lukkarinen,
+Harmonic systems with bulk noises,
+\emph{J. Stat. Phys.} \textbf{146} (2012), 800--831.
+\href{https://arxiv.org/abs/1110.5432}{arXiv:1110.5432}.
+
+\bibitem{BO}
+C.~Bernardin and S.~Olla,
+Transport properties of a chain of anharmonic oscillators
+with random flip of velocities,
+\emph{J. Stat. Phys.} \textbf{145} (2011), 1224--1255.
+\href{https://arxiv.org/abs/1105.0493}{arXiv:1105.0493}.
+
+\bibitem{ES}
+C.~Erignoux and M.~Simon,
+Equilibrium fluctuations for the disordered harmonic chain
+perturbed by an energy conserving noise,
+\href{https://arxiv.org/abs/1402.3617}{arXiv:1402.3617v7}
+(2020), doi:10.1214/19-EJP399.
+
+\bibitem{KOS}
+T.~Komorowski, S.~Olla and M.~Simon,
+Macroscopic evolution of mechanical and thermal energy
+in a harmonic chain with random flip of velocities,
+\emph{Kinet. Relat. Models} \textbf{11} (2018), 615--645.
+\href{https://doi.org/10.3934/krm.2018026}
+{doi:10.3934/krm.2018026}.
+
+\bibitem{Olla}
+S.~Olla,
+Role of conserved quantities in Fourier's law for diffusive
+mechanical systems,
+\href{https://arxiv.org/abs/1905.07762}{arXiv:1905.07762v4}
+(2019), doi:10.1016/j.crhy.2019.08.001.
+
+\bibitem{OX}
+S.~Olla and L.~Xu,
+Equilibrium fluctuation for an anharmonic chain with
+boundary conditions in the Euler scaling limit,
+\emph{Nonlinearity} \textbf{33} (2020), 1466--1498.
+\href{https://arxiv.org/abs/1808.00306}{arXiv:1808.00306}.
+
+\bibitem{Simon}
+M.~Simon,
+Hydrodynamic limit for the velocity-flip model,
+\href{https://arxiv.org/abs/1206.2227}{arXiv:1206.2227v2}
+(2013).
+
+\bibitem{Whitt}
+W.~Whitt,
+Proofs of the martingale FCLT,
+\emph{Probab. Surv.} \textbf{4} (2007), 268--302.
+\href{https://arxiv.org/abs/0712.1929}{arXiv:0712.1929}.
+
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+\begingroup
+\normalsize
+\renewcommand{\arraystretch}{1.33}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.49\linewidth}cc@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\(\mathbb T,n\) & Unit circle and number of sites on the ring & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:circle]{\pageref*{def:circle}}}\\[4pt]
+\(T,V_{\rm phys}\) & Temperature and physical spring potential & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:scaled]{\pageref*{def:scaled}}}\\[4pt]
+\(V_n,V,m_0\) & Current and limiting scaled potentials, and uniform lower curvature bound & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:potentials]{\pageref*{def:potentials}}}\\[4pt]
+\(F_n\) & Derivative of the current potential & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:force]{\pageref*{def:force}}}\\[4pt]
+\(\epsilon_n,r_i,\bar r,c,C\) & Intensity scale, site rate parameter, limiting mean rate, adjacent-sum lower bound and site upper bound & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:rates]{\pageref*{def:rates}}}\\[4pt]
+\(x_i,y_i,\sigma_i\) & Stretch, velocity and velocity reversal at site \(i\) & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:coordinates]{\pageref*{def:coordinates}}}\\[4pt]
+\(L_n,A_n,D_n\) & Generator, Hamiltonian field and positive flip operator & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:generator]{\pageref*{def:generator}}}\\[4pt]
+\(\mu_n,Z_n\) & Equilibrium product law and one-site normalizing constant & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:law]{\pageref*{def:law}}}\\[4pt]
+\(\xi_t\) & Chain configuration at physical time \(t\) & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:process]{\pageref*{def:process}}}\\[4pt]
+\(\mathbb E_n,E_i,u_i,\Sigma_n\) & Stationary expectation, site energy, centered stretch and energy vector, and its covariance & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:local]{\pageref*{def:local}}}\\[4pt]
+\(\Sigma,e_x\) & Limiting covariance matrix and stretch coordinate vector & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:covariance]{\pageref*{def:covariance}}}\\[4pt]
+\(\phi,t_n,Y_n,X_n,\mathcal E_n\) & Periodic test, time scale, joint field, stretch field and energy field & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:observations]{\pageref*{def:observations}}}\\[4pt]
+\(S\) & Finite observation horizon & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:horizon]{\pageref*{def:horizon}}}\\[4pt]
+\(Y,X,\mathcal E\) & Joint limiting field and its stretch and energy components & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:limitfields]{\pageref*{def:limitfields}}}\\[4pt]
+\(B_x\) & Brownian family in the stretch equation & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:brownian]{\pageref*{def:brownian}}}\\[4pt]
+\(\mathcal D_x\) & Stretch diffusivity under the zero-covariance hypothesis & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:diffusivity]{\pageref*{def:diffusivity}}}\\[4pt]
+\(k,g\) & Quadratic and quartic spring coefficients & \mbox{\hyperref[sec:model]{\ref*{sec:model}}} & \mbox{\hyperref[def:quartic]{\pageref*{def:quartic}}}\\[4pt]
+\(m,F\) & Number of stretches in a path and derivative of the limiting potential & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:block]{\pageref*{def:block}}}\\[4pt]
+\(C_B\) & Incidence matrix of the path & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:incidence]{\pageref*{def:incidence}}}\\[4pt]
+\(X_i,A_B\) & Elementary path field and sum of the elementary fields & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:pathfields]{\pageref*{def:pathfields}}}\\[4pt]
+\(\mathcal I_B\) & Block functions invariant under active flips and annihilated by the path field & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:invariants]{\pageref*{def:invariants}}}\\[4pt]
+\(S_B,H_B\) & Total stretch and energy of a path block & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:blocktotals]{\pageref*{def:blocktotals}}}\\[4pt]
+\(r,e\) & Half the exceptional block length and its alternating velocity direction & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:exceptional]{\pageref*{def:exceptional}}}\\[4pt]
+\(M\) & Sum of the elementary fields at marked velocities & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:markedfield]{\pageref*{def:markedfield}}}\\[4pt]
+\(R_{a,b}\) & Velocity rotation field associated with vectors \(a,b\) & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:rotations]{\pageref*{def:rotations}}}\\[4pt]
+\(s_i\) & Sum of coordinate vectors of marked neighbors of an active index & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:neighbors]{\pageref*{def:neighbors}}}\\[4pt]
+\(T_i\) & Transformation exchanging adjacent stretches and reversing the intervening velocity & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:swap]{\pageref*{def:swap}}}\\[4pt]
+\(U\) & Velocity subspace spanned by active axes and marked-neighbor sums & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:subspace]{\pageref*{def:subspace}}}\\[4pt]
+\(h_j,Z_j\) & Orthonormal basis vectors of the rotation subspace and the associated differential fields & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:axes]{\pageref*{def:axes}}}\\[4pt]
+\(p,q\) & Exceptional velocity and stretch coordinates in the harmonic case & \mbox{\hyperref[sec:path]{\ref*{sec:path}}} & \mbox{\hyperref[def:oscillator]{\pageref*{def:oscillator}}}\\[4pt]
+\(T,G,T_j,G_j,d\) & Random vector, scalar observation, independent copies and vector dimension & \mbox{\hyperref[sec:centering]{\ref*{sec:centering}}} & \mbox{\hyperref[def:copies]{\pageref*{def:copies}}}\\[4pt]
+\(O\) & Connected open set of full probability in the density hypothesis & \mbox{\hyperref[sec:centering]{\ref*{sec:centering}}} & \mbox{\hyperref[def:support]{\pageref*{def:support}}}\\[4pt]
+\(N\) & Number of independent groups in the conditional sum & \mbox{\hyperref[sec:centering]{\ref*{sec:centering}}} & \mbox{\hyperref[def:groupcount]{\pageref*{def:groupcount}}}\\[4pt]
+\(g(T),\nu\) & Conditional mean of the observation and probability law of the statistic & \mbox{\hyperref[sec:centering]{\ref*{sec:centering}}} & \mbox{\hyperref[def:conditionalmean]{\pageref*{def:conditionalmean}}}\\[4pt]
+\(K,h_K\) & Symmetric conditionally centered pair kernel and its marginal integral & \mbox{\hyperref[sec:centering]{\ref*{sec:centering}}} & \mbox{\hyperref[def:kernel]{\pageref*{def:kernel}}}\\[4pt]
+\(h,K_0\) & Chosen marginal function and remainder of the pair kernel & \mbox{\hyperref[sec:centering]{\ref*{sec:centering}}} & \mbox{\hyperref[def:kernelremainder]{\pageref*{def:kernelremainder}}}\\[4pt]
+\(g,c(g),g^0\) & Centered local observation, limiting covariance sum and regression residual & \mbox{\hyperref[sec:centering]{\ref*{sec:centering}}} & \mbox{\hyperref[def:regression]{\pageref*{def:regression}}}\\[4pt]
+\(T\) & Four-site vector of ordinary totals and signed stretch and velocity sums & \mbox{\hyperref[sec:centering]{\ref*{sec:centering}}} & \mbox{\hyperref[def:groupvector]{\pageref*{def:groupvector}}}\\[4pt]
+\(G\) & Sum of force residuals of the selected parity in a complete group & \mbox{\hyperref[sec:centering]{\ref*{sec:centering}}} & \mbox{\hyperref[def:groupsum]{\pageref*{def:groupsum}}}\\[4pt]
+\(b(s,q,p)\) & Least group energy at the prescribed stretch and signed coordinates & \mbox{\hyperref[sec:centering]{\ref*{sec:centering}}} & \mbox{\hyperref[def:minimum]{\pageref*{def:minimum}}}\\[4pt]
+\(l\) & Group length divisible by four for a general observation window & \mbox{\hyperref[sec:centering]{\ref*{sec:centering}}} & \mbox{\hyperref[def:grouplength]{\pageref*{def:grouplength}}}\\[4pt]
+\(D_0,\|b\|_{D_n}\) & Rescaled flip operator and seminorm from the flip quadratic form & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:noiseform]{\pageref*{def:noiseform}}}\\[4pt]
+\(D_n^\dagger\) & Inverse of the flip operator on positive sectors, extended by zero on its kernel & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:inverse]{\pageref*{def:inverse}}}\\[4pt]
+\(J\) & Set of velocity indices with odd parity in a sign sector & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:sector]{\pageref*{def:sector}}}\\[4pt]
+\(g_n,g_{n,i}\) & Current centered local observation and its translate at site \(i\) & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:window]{\pageref*{def:window}}}\\[4pt]
+\(c_n(g_n),g_{n,i}^0\) & Current equilibrium covariance sum and translated regression residual & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:residual]{\pageref*{def:residual}}}\\[4pt]
+\(a_{ni}\) & Deterministic coefficients in the replacement principle & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:coefficients]{\pageref*{def:coefficients}}}\\[4pt]
+\(\tau_n\) & Physical time scale in the replacement principle & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:duration]{\pageref*{def:duration}}}\\[4pt]
+\(L\) & Lower bound on the partition block lengths & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:partition]{\pageref*{def:partition}}}\\[4pt]
+\(P_B\) & Average over active internal velocity signs & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:signaverage]{\pageref*{def:signaverage}}}\\[4pt]
+\(\eta_L\) & Bound on the normalized block approximation error & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:accuracy]{\pageref*{def:accuracy}}}\\[4pt]
+\(A_{B,n}\) & Block Hamiltonian field for the current potential & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:currentblock]{\pageref*{def:currentblock}}}\\[4pt]
+\(B_n,Q_n,R_n\) & Aggregated primitive, sign-centered term and approximation remainder & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:decomposition]{\pageref*{def:decomposition}}}\\[4pt]
+\(M_b,\widehat M_b\) & Forward Dynkin martingale and reverse increment on the same interval & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:dynkin]{\pageref*{def:dynkin}}}\\[4pt]
+\(J_n(a)\) & Spatial integrand in the time-integrated replacement statement & \mbox{\hyperref[sec:replacement]{\ref*{sec:replacement}}} & \mbox{\hyperref[def:integrand]{\pageref*{def:integrand}}}\\[4pt]
+\(\widetilde M_b\) & Dynkin martingale on the stationary path reversed over the fixed horizon & \mbox{\hyperref[sec:tightness]{\ref*{sec:tightness}}} & \mbox{\hyperref[def:reverse]{\pageref*{def:reverse}}}\\[4pt]
+\(K_n,\mathcal F_n,\mathcal R_n\) & Normalizing factor, normalized forward martingale and reversed increment & \mbox{\hyperref[sec:tightness]{\ref*{sec:tightness}}} & \mbox{\hyperref[def:normalization]{\pageref*{def:normalization}}}\\[4pt]
+\(\Delta_i b\) & Change in a test under the velocity flip at site \(i\) & \mbox{\hyperref[sec:tightness]{\ref*{sec:tightness}}} & \mbox{\hyperref[def:jump]{\pageref*{def:jump}}}\\[4pt]
+\(Z_n\) & Finite collection of initial field observations in the independence argument & \mbox{\hyperref[sec:tightness]{\ref*{sec:tightness}}} & \mbox{\hyperref[def:initialvector]{\pageref*{def:initialvector}}}\\[4pt]
+\(H_n\) & Conserved total energy of the ring & \mbox{\hyperref[sec:tightness]{\ref*{sec:tightness}}} & \mbox{\hyperref[def:totalenergy]{\pageref*{def:totalenergy}}}\\[4pt]
+\(\phi_j,\delta_j,p_j\) & Sampled test, scaled backward difference and modified potential weight & \mbox{\hyperref[sec:tightness]{\ref*{sec:tightness}}} & \mbox{\hyperref[def:energyweights]{\pageref*{def:energyweights}}}\\[4pt]
+\(\widetilde{\mathcal E}_n\) & Energy observable with modified potential weights & \mbox{\hyperref[sec:tightness]{\ref*{sec:tightness}}} & \mbox{\hyperref[def:modifiedenergy]{\pageref*{def:modifiedenergy}}}\\[4pt]
+\(h_0\) & Martingale test for the modified energy observable & \mbox{\hyperref[sec:tightness]{\ref*{sec:tightness}}} & \mbox{\hyperref[def:energytest]{\pageref*{def:energytest}}}\\[4pt]
+\(d_i^\phi\) & Difference between consecutive sampled stretch weights & \mbox{\hyperref[sec:tightness]{\ref*{sec:tightness}}} & \mbox{\hyperref[def:difference]{\pageref*{def:difference}}}\\[4pt]
+\(\beta_j\) & Velocity coefficient after moving contributions to active sites & \mbox{\hyperref[sec:tightness]{\ref*{sec:tightness}}} & \mbox{\hyperref[def:movedweights]{\pageref*{def:movedweights}}}\\[4pt]
+\(b\) & Martingale test for the corrected stretch observable & \mbox{\hyperref[sec:tightness]{\ref*{sec:tightness}}} & \mbox{\hyperref[def:stretchtest]{\pageref*{def:stretchtest}}}\\[4pt]
+\(w,w_i\) & Negative derivative of the test and its sampled values & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:derivative]{\pageref*{def:derivative}}}\\[4pt]
+\(\alpha_n,v_i,a_i\) & Rate-weighted mean, centered derivative weights and periodic stretch corrector & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:corrector]{\pageref*{def:corrector}}}\\[4pt]
+\(G_n,b_\phi\) & Corrected centered stretch observable and accompanying velocity test & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:corrected]{\pageref*{def:corrected}}}\\[4pt]
+\(\Delta_s b\) & Change in an observable from time zero to physical time \(t_ns\) & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:increment]{\pageref*{def:increment}}}\\[4pt]
+\(\chi\) & Limiting one-site stretch variance & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:variance]{\pageref*{def:variance}}}\\[4pt]
+\(f_k,\lambda_k,X_k\) & Fourier basis function, eigenvalue of the negative second derivative and stretch mode & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:modes]{\pageref*{def:modes}}}\\[4pt]
+\(W_k\) & Independent standard Brownian motions driving the nonconstant Fourier modes & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:drivers]{\pageref*{def:drivers}}}\\[4pt]
+\(f\) & Normalized cosine test in the alternating-rate example & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:cosine]{\pageref*{def:cosine}}}\\[4pt]
+\(p\) & Length of the repeated harmonic rate pattern & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:period]{\pageref*{def:period}}}\\[4pt]
+\(\lambda,\epsilon\) & Eigenmode exponent and fixed positive intensity scale in the harmonic example & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:exponent]{\pageref*{def:exponent}}}\\[4pt]
+\(\theta,T_i(\lambda)\) & Phase parameter and one-site transfer matrix & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:transfer]{\pageref*{def:transfer}}}\\[4pt]
+\(T_0\) & Common transfer matrix at zero exponent & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:zeromatrix]{\pageref*{def:zeromatrix}}}\\[4pt]
+\(\Sigma_{EE},\Sigma_{xE}\) & Energy variance and stretch--energy covariance entries of the limiting matrix & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:entries]{\pageref*{def:entries}}}\\[4pt]
+\end{longtable}
+\endgroup
+\end{document}

@@ -1,0 +1,750 @@
+{
+  "labels": {
+    "def:accuracy": [
+      "5",
+      "10",
+      "section*.51"
+    ],
+    "def:axes": [
+      "3",
+      "6",
+      "section*.29"
+    ],
+    "def:block": [
+      "3.1",
+      "4",
+      "section*.18"
+    ],
+    "def:blocktotals": [
+      "3.1",
+      "4",
+      "section*.22"
+    ],
+    "def:brownian": [
+      "2.3",
+      "4",
+      "section*.15"
+    ],
+    "def:circle": [
+      "2",
+      "2",
+      "section*.1"
+    ],
+    "def:coefficients": [
+      "5.2",
+      "10",
+      "section*.47"
+    ],
+    "def:conditionalmean": [
+      "4",
+      "7",
+      "section*.34"
+    ],
+    "def:coordinates": [
+      "2.1",
+      "2",
+      "section*.6"
+    ],
+    "def:copies": [
+      "4.1",
+      "7",
+      "section*.31"
+    ],
+    "def:corrected": [
+      "7",
+      "15",
+      "section*.69"
+    ],
+    "def:corrector": [
+      "7",
+      "15",
+      "section*.68"
+    ],
+    "def:cosine": [
+      "8.1",
+      "17",
+      "section*.74"
+    ],
+    "def:covariance": [
+      "2.2",
+      "3",
+      "section*.11"
+    ],
+    "def:currentblock": [
+      "5",
+      "11",
+      "section*.52"
+    ],
+    "def:decomposition": [
+      "5",
+      "11",
+      "section*.53"
+    ],
+    "def:derivative": [
+      "7",
+      "15",
+      "section*.67"
+    ],
+    "def:difference": [
+      "6",
+      "14",
+      "section*.64"
+    ],
+    "def:diffusivity": [
+      "2.4",
+      "4",
+      "section*.16"
+    ],
+    "def:drivers": [
+      "7",
+      "17",
+      "section*.73"
+    ],
+    "def:duration": [
+      "5.2",
+      "10",
+      "section*.48"
+    ],
+    "def:dynkin": [
+      "5",
+      "11",
+      "section*.54"
+    ],
+    "def:energytest": [
+      "6",
+      "14",
+      "section*.63"
+    ],
+    "def:energyweights": [
+      "6",
+      "14",
+      "section*.61"
+    ],
+    "def:entries": [
+      "8.3",
+      "18",
+      "section*.79"
+    ],
+    "def:exceptional": [
+      "3.2",
+      "4",
+      "section*.23"
+    ],
+    "def:exponent": [
+      "8.2",
+      "17",
+      "section*.76"
+    ],
+    "def:force": [
+      "2.1",
+      "2",
+      "section*.4"
+    ],
+    "def:generator": [
+      "2.1",
+      "2",
+      "section*.7"
+    ],
+    "def:groupcount": [
+      "4.1",
+      "7",
+      "section*.33"
+    ],
+    "def:grouplength": [
+      "4",
+      "9",
+      "section*.41"
+    ],
+    "def:groupsum": [
+      "4",
+      "8",
+      "section*.39"
+    ],
+    "def:groupvector": [
+      "4",
+      "8",
+      "section*.38"
+    ],
+    "def:horizon": [
+      "2.3",
+      "3",
+      "section*.13"
+    ],
+    "def:incidence": [
+      "3.1",
+      "4",
+      "section*.19"
+    ],
+    "def:increment": [
+      "7",
+      "16",
+      "section*.70"
+    ],
+    "def:initialvector": [
+      "6",
+      "13",
+      "section*.59"
+    ],
+    "def:integrand": [
+      "5",
+      "12",
+      "section*.55"
+    ],
+    "def:invariants": [
+      "3.1",
+      "4",
+      "section*.21"
+    ],
+    "def:inverse": [
+      "5.1",
+      "9",
+      "section*.43"
+    ],
+    "def:jump": [
+      "6",
+      "13",
+      "section*.58"
+    ],
+    "def:kernel": [
+      "4",
+      "7",
+      "section*.35"
+    ],
+    "def:kernelremainder": [
+      "4",
+      "7",
+      "section*.36"
+    ],
+    "def:law": [
+      "2.1",
+      "3",
+      "section*.8"
+    ],
+    "def:limitfields": [
+      "2.3",
+      "3",
+      "section*.14"
+    ],
+    "def:local": [
+      "2.2",
+      "3",
+      "section*.10"
+    ],
+    "def:markedfield": [
+      "3",
+      "5",
+      "section*.24"
+    ],
+    "def:minimum": [
+      "4",
+      "8",
+      "section*.40"
+    ],
+    "def:modes": [
+      "7",
+      "17",
+      "section*.72"
+    ],
+    "def:modifiedenergy": [
+      "6",
+      "14",
+      "section*.62"
+    ],
+    "def:movedweights": [
+      "6",
+      "14",
+      "section*.65"
+    ],
+    "def:neighbors": [
+      "3",
+      "5",
+      "section*.26"
+    ],
+    "def:noiseform": [
+      "5.1",
+      "9",
+      "section*.42"
+    ],
+    "def:normalization": [
+      "6.1",
+      "12",
+      "section*.57"
+    ],
+    "def:observations": [
+      "2.2",
+      "3",
+      "section*.12"
+    ],
+    "def:oscillator": [
+      "3.3",
+      "6",
+      "section*.30"
+    ],
+    "def:partition": [
+      "5",
+      "10",
+      "section*.49"
+    ],
+    "def:pathfields": [
+      "3.1",
+      "4",
+      "section*.20"
+    ],
+    "def:period": [
+      "8.2",
+      "17",
+      "section*.75"
+    ],
+    "def:potentials": [
+      "2.1",
+      "2",
+      "section*.3"
+    ],
+    "def:process": [
+      "2.1",
+      "3",
+      "section*.9"
+    ],
+    "def:quartic": [
+      "2.4",
+      "4",
+      "section*.17"
+    ],
+    "def:rates": [
+      "2.1",
+      "2",
+      "section*.5"
+    ],
+    "def:regression": [
+      "4",
+      "8",
+      "section*.37"
+    ],
+    "def:residual": [
+      "5.2",
+      "10",
+      "section*.46"
+    ],
+    "def:reverse": [
+      "6.1",
+      "12",
+      "section*.56"
+    ],
+    "def:rotations": [
+      "3",
+      "5",
+      "section*.25"
+    ],
+    "def:scaled": [
+      "2",
+      "2",
+      "section*.2"
+    ],
+    "def:sector": [
+      "5.1",
+      "9",
+      "section*.44"
+    ],
+    "def:signaverage": [
+      "5",
+      "10",
+      "section*.50"
+    ],
+    "def:stretchtest": [
+      "6",
+      "14",
+      "section*.66"
+    ],
+    "def:subspace": [
+      "3",
+      "5",
+      "section*.28"
+    ],
+    "def:support": [
+      "4.1",
+      "7",
+      "section*.32"
+    ],
+    "def:swap": [
+      "3",
+      "5",
+      "section*.27"
+    ],
+    "def:totalenergy": [
+      "6",
+      "13",
+      "section*.60"
+    ],
+    "def:transfer": [
+      "8.2",
+      "17",
+      "section*.77"
+    ],
+    "def:variance": [
+      "7",
+      "17",
+      "section*.71"
+    ],
+    "def:window": [
+      "5.2",
+      "10",
+      "section*.45"
+    ],
+    "def:zeromatrix": [
+      "8.2",
+      "18",
+      "section*.78"
+    ],
+    "sec:centering": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "sec:examples": [
+      "8",
+      "17",
+      "section.8"
+    ],
+    "sec:model": [
+      "2",
+      "2",
+      "section.2"
+    ],
+    "sec:path": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "sec:proof": [
+      "7",
+      "15",
+      "section.7"
+    ],
+    "sec:replacement": [
+      "5",
+      "9",
+      "section.5"
+    ],
+    "sec:tightness": [
+      "6",
+      "12",
+      "section.6"
+    ]
+  },
+  "pdf": "30eb6dedb85391a6455644812967a6bdee1f865cf133e4368f7007e73c2201b9",
+  "review": {
+    "items": {
+      "64:\\delta@sec:replacement": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "64:x@sec:path": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:C_L": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 5
+      },
+      "70:H": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 22
+      },
+      "70:I": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:K_n^{-1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 57
+      },
+      "70:L^2": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:L^{-1/2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 49
+      },
+      "70:O^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 32
+      },
+      "70:R": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 25
+      },
+      "70:R_{e_i,s_i}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 25
+      },
+      "70:T_1": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 31
+      },
+      "70:T_2": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 31
+      },
+      "70:V''": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 3
+      },
+      "70:V_n'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 3
+      },
+      "70:\\Sigma^{-1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 11
+      },
+      "70:\\Sigma_n^{-1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 10
+      },
+      "70:\\eta": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\gamma": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\mathbbE": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mathbbR": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mathbbR^2": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mathbbR^d": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mathbbZ": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\operatorname{Cov}": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\operatorname{Var}": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\operatorname{proj}_{\\mathcalI_B}": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 50
+      },
+      "70:\\operatorname{span}": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\operatorname{tr}": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\phi'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 12
+      },
+      "70:\\phi''": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 12
+      },
+      "70:\\phi_i": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 61
+      },
+      "70:\\phi_{j-1}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 61
+      },
+      "70:\\pi": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\pi^2": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\psi": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\psi'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 12
+      },
+      "70:\\xi_0": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 9
+      },
+      "70:\\xi_u": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 9
+      },
+      "70:\\xi_{\\tau_na}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 9
+      },
+      "70:\\xi_{t_ns}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 9
+      },
+      "70:a_{n,i+2}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 47
+      },
+      "70:b'": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 66
+      },
+      "70:e_i": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 23
+      },
+      "70:e_x^t": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 11
+      },
+      "70:e_{i+1}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 23
+      },
+      "70:g_i^0": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 37
+      },
+      "70:i": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:n^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 1
+      },
+      "70:n^3": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 1
+      },
+      "70:n^{-1/2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 1
+      },
+      "70:n^{-1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 1
+      },
+      "70:n^{-3/2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 1
+      },
+      "70:n^{3/2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 1
+      },
+      "70:o": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:p^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 30
+      },
+      "70:r_j": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 5
+      },
+      "70:r_{i-1}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 5
+      },
+      "70:r_{j-1}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 5
+      },
+      "70:s_j": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 26
+      },
+      "70:t": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:target-row-45@def:window": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 45
+      },
+      "70:u": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:u_z": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 10
+      },
+      "70:v_i^\\phi": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 68
+      },
+      "70:w_{i-1}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 67
+      },
+      "70:x^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 6
+      },
+      "70:x_j": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 6
+      },
+      "70:x_{i+1}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 6
+      },
+      "70:y": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:y_i^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 6
+      },
+      "70:y_j": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 6
+      },
+      "70:y_{i+1}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 6
+      },
+      "70:y_{i-1}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 6
+      },
+      "70:y_{j-1}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 6
+      },
+      "70:z_j": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      }
+    },
+    "source": "d2e844dc234b7e5e95bc142cdaca1cf671ad187253a9a78ef6f2b80234c12c1e"
+  },
+  "source": "d2e844dc234b7e5e95bc142cdaca1cf671ad187253a9a78ef6f2b80234c12c1e",
+  "version": "1.0"
+}
